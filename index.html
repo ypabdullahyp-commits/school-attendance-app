@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#1f6f78" />
+    <title>Class Attendance</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6f78'/%3E%3Cpath d='M18 32l9 9 19-20' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">School Attendance</p>
+          <h1 id="classTitle">Daily attendance</h1>
+        </div>
+        <button class="icon-button" id="menuButton" aria-label="Open menu">•••</button>
+      </header>
+
+      <section class="date-card">
+        <div>
+          <span class="label">Today's date</span>
+          <strong id="todayDate"></strong>
+        </div>
+        <button class="text-button" id="historyButton">History</button>
+      </section>
+
+      <section id="setupView" class="view setup-view">
+        <div class="setup-illustration" aria-hidden="true">
+          <span>👨‍🎓</span>
+          <span>👩‍🎓</span>
+          <span>🧑‍🎓</span>
+        </div>
+        <h2>Add students</h2>
+        <p>Enter one name at a time. Names are saved on this device.</p>
+        <form id="studentForm" class="student-form">
+          <input id="studentName" type="text" placeholder="Student name" autocomplete="off" required />
+          <button class="primary-button" type="submit">Add</button>
+        </form>
+        <ul id="studentPreview" class="student-preview"></ul>
+        <button class="primary-button wide" id="startButton" disabled>Start attendance</button>
+      </section>
+
+      <section id="attendanceView" class="view attendance-view" hidden>
+        <div class="progress-row">
+          <span id="progressText">0 of 0</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+
+        <article class="student-card">
+          <div class="avatar" id="studentAvatar">A</div>
+          <p class="label">Mark attendance</p>
+          <h2 id="currentName">Student name</h2>
+        </article>
+
+        <div class="attendance-actions">
+          <button class="attendance-button absent" id="absentButton">
+            <span aria-hidden="true">×</span>
+            <strong>Absent</strong>
+          </button>
+          <button class="attendance-button present" id="presentButton">
+            <span aria-hidden="true">✓</span>
+            <strong>Present</strong>
+          </button>
+        </div>
+
+        <div class="summary-row">
+          <div><span class="summary-dot present-dot"></span><strong id="presentCount">0</strong> Present</div>
+          <div><span class="summary-dot absent-dot"></span><strong id="absentCount">0</strong> Absent</div>
+        </div>
+        <button class="text-button undo-button" id="undoButton" disabled>← Undo previous</button>
+      </section>
+
+      <section id="completeView" class="view complete-view" hidden>
+        <div class="complete-icon">✓</div>
+        <h2>Attendance complete</h2>
+        <p id="completeDate"></p>
+        <div class="complete-stats">
+          <div><strong id="completePresent">0</strong><span>Present</span></div>
+          <div><strong id="completeAbsent">0</strong><span>Absent</span></div>
+        </div>
+        <button class="primary-button wide" id="reviewButton">Review attendance</button>
+        <button class="secondary-button wide" id="completePdfButton">Download PDF</button>
+        <button class="text-button wide" id="newDayButton">Start new day</button>
+      </section>
+
+      <section id="reviewView" class="view review-view" hidden>
+        <div class="review-heading">
+          <h2>Attendance</h2>
+          <div class="review-actions">
+            <button class="text-button" id="pdfButton">Download PDF</button>
+            <button class="text-button" id="exportButton">CSV</button>
+          </div>
+        </div>
+        <ul id="attendanceList" class="attendance-list"></ul>
+        <button class="primary-button wide" id="backButton">Back</button>
+      </section>
+    </main>
+
+    <div id="menuSheet" class="sheet" hidden>
+      <button class="sheet-backdrop" id="menuBackdrop" aria-label="Close menu"></button>
+      <div class="sheet-card">
+        <h2>Options</h2>
+        <button class="sheet-action" id="manageStudentsButton">Manage students</button>
+        <button class="sheet-action" id="resetTodayButton">Reset today's attendance</button>
+        <button class="sheet-action" id="closeMenuButton">Close</button>
+      </div>
+    </div>
+
+    <script src="./vendor/jspdf.umd.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

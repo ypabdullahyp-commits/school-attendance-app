@@ -1,0 +1,9 @@
+{
+  "name": "School Daily Attendance",
+  "short_name": "Attendance",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf3f1",
+  "theme_color": "#1f6f78",
+  "icons": []
+}
